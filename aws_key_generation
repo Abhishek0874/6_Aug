@@ -1,0 +1,58 @@
+Sure. For a new EC2 instance, these are the commands we used to set up GitHub SSH access.
+
+1. Create the SSH key
+ssh-keygen -t ed25519 -C "your-github-email@example.com"
+
+When asked where to save it, press Enter to use:
+
+/home/ec2-user/.ssh/id_ed25519
+2. Get the public key
+cat ~/.ssh/id_ed25519.pub
+
+Copy the entire output.
+
+3. Add it to GitHub
+
+Go to:
+
+GitHub SSH and GPG keys
+
+Click New SSH key, give it a name such as:
+
+AWS_EC2_9_Aug
+
+Paste the public key and save.
+
+4. Test GitHub SSH
+ssh -T git@github.com
+
+If you see:
+
+Hi Abhishek0874! You've successfully authenticated, but GitHub does not provide shell access.
+
+you're good.
+
+5. Configure your repository
+
+Inside your repository:
+
+git remote set-url origin git@github.com:Abhishek0874/6_Aug.git
+
+Check:
+
+git remote -v
+6. Push
+git push -u origin main
+
+After the first push, you only need:
+
+git add .
+git commit -m "your message"
+git push
+
+Important: only copy id_ed25519.pub to GitHub. Never share ~/.ssh/id_ed25519, because that's your private key.
+
+
+
+
+
